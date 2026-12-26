@@ -85,7 +85,7 @@ let dn=null;if(!dead){const ray=new THREE.Raycaster(),hit=e=>{const m=new THREE.
 function parse(){const h=location.hash.slice(1);if(h=="oy")return{m:"moon"};for(let i=0;i<8;i++){const d=DATA[i];if(h==d.id)return{m:"town",d:i};if(h==d.id+"-imtihon")return{m:"exam",d:i};const t=h.startsWith(d.id+"-")?+h.slice(d.id.length+1):0;if(t>=1&&t<=NT10)return{m:"lesson",d:i,t:t-1}}return{m:"map"}}
 function route(first){clearInterval(tm);const N=parse(),O=V,d=DATA[N.d];if($("dlg").open)$("dlg").close();
   const show=()=>{V={...N,tab:0};$("back").hidden=V.m=="map";$("hint").hidden=V.m!="map";$("read").hidden=V.m!="lesson";$("bar").hidden=V.m!="town"||dead;panel.hidden=V.m=="map";panel.className=V.m=="town"?"town":"";
-    $("ttl").innerHTML=V.m=="map"?"Sakkiz saltanat":V.m=="moon"?"Oy imtihoni":`<span class="kg">${E(d.k)}</span><span class="fn">${E(d.n)}</span>`;tall="";
+    $("ttl").innerHTML=V.m=="map"?"Xorazmiy vorislari1":V.m=="moon"?"Oy imtihoni":`<span class="kg">${E(d.k)}</span><span class="fn">${E(d.n)}</span>`;tall="";
     if(V.m=="town")town();if(V.m=="lesson")startLesson();if(V.m=="exam"||V.m=="moon")examIntro();
     if(V.m=="map")hero();if(V.m=="map"&&dead){panel.hidden=false;panel.innerHTML=`<div class="in"><h2>3D ochilmadi</h2><p>Brauzeringiz juda eski ko‘rinadi, yangilab ko‘ring. Darslar va testlar “Yo‘lnoma” orqali ishlaydi.</p></div>`}
     size();if(dead)return;

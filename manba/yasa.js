@@ -11,7 +11,7 @@ const cut=(s,n)=>{if(s.length<=n)return s;const c=s.slice(0,n),k=Math.max(c.last
 const W=(f,s)=>{f=path.join(OUT,f);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s)};
 // variantlar tartibi: savol matniga qarab aralashadi, har yasashda bir xil chiqadi
 const ara=(q)=>{let h=2166136261;for(const c of q[0]+q[1])h=Math.imul(h^c.codePointAt(0),16777619)>>>0;const a=q.slice(1,5);for(let i=3;i>0;i--){h=Math.imul(h^h>>>13,1540483477)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const NOM="Sakkiz saltanat",urls=[],bugun=new Date().toISOString().slice(0,10);
+const NOM="Xorazmiy vorislari1",urls=[],bugun=new Date().toISOString().slice(0,10);
 const FONT=`<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">`;
 // umumiy bosh qism: sarlavha, tavsif, ulashish rasmi
 const meta=(up,url,title,desc,img,ld)=>`<title>${E(title)}</title>
@@ -65,7 +65,7 @@ page("404.html",{no:1,up:BASE||"/",title:"Sahifa topilmadi — "+NOM,desc:"Bunda
 // ---- 3D ilova: bosh sahifa ----
 let h=fs.readFileSync(APP+"/index.html","utf8");const must=(a,b)=>{if(h.split(a).length!=2)throw Error("topilmadi: "+a);h=h.replace(a,()=>b)};
 h=h.replace(/<meta name="claude:search"[^>]*>\n?/,"").replace(/<claude-share><\/claude-share>/,"").replace(/claude-share\{[^}]*\}/g,"");
-const T0="Sakkiz saltanat: 8-sinf fanlari uchun 3D darslar va testlar",D0="Yer sharida sakkiz qadimiy shahar, har biri 8-sinfning bitta fani. 80 ta mavzu: dars, 3D tajriba, 15 savolli test va imtihonlar. Bepul, o‘zbek tilida.";
+const T0="Xorazmiy vorislari1: 8-sinf fanlari uchun 3D darslar va testlar",D0="Yer sharida sakkiz qadimiy shahar, har biri 8-sinfning bitta fani. 80 ta mavzu: dars, 3D tajriba, 15 savolli test va imtihonlar. Bepul, o‘zbek tilida.";
 must(/<title>.*?<\/title>/.exec(h)[0],meta("","",T0,D0,"rasm/xarita.jpg",{"@context":"https://schema.org","@type":"WebSite",name:NOM,description:D0,inLanguage:"uz",...(BASE?{url:BASE}:{})})+(GK?`\n<meta name="google-site-verification" content="${E(GK)}">`:""));
 must("uchun Oyga uching.</p>",'uchun Oyga uching. <a id="matn" href="darslar/">Matnli darslar</a></p>');
 must("</style></head>","#matn{color:var(--gold);font-weight:700;text-underline-offset:3px;pointer-events:auto;white-space:nowrap}noscript{position:fixed;inset:0;z-index:99;overflow:auto;background:#0d1a30;padding:24px}noscript a{color:#d2a652}</style></head>");
@@ -74,6 +74,6 @@ W("index.html",h);urls.unshift("");
 for(const f of fs.readdirSync(APP))if(f.endsWith(".js"))fs.copyFileSync(APP+"/"+f,OUT+"/"+f);
 fs.mkdirSync(OUT+"/rasm",{recursive:true});for(const f of fs.readdirSync(M+"/rasm"))fs.copyFileSync(M+"/rasm/"+f,OUT+"/rasm/"+f);
 for(const f of["sahifa.css","belgi.svg","belgi-192.png","belgi-512.png","favicon.ico"])fs.copyFileSync(M+"/"+f,OUT+"/"+f);
-W("manifest.webmanifest",JSON.stringify({name:NOM,short_name:"Saltanat",lang:"uz",start_url:"./",scope:"./",display:"standalone",background_color:"#0d1a30",theme_color:"#0d1a30",icons:[192,512].map(s=>({src:`belgi-${s}.png`,sizes:`${s}x${s}`,type:"image/png"}))},null,1));W(".nojekyll","");
+W("manifest.webmanifest",JSON.stringify({name:NOM,short_name:"Xorazmiy",lang:"uz",start_url:"./",scope:"./",display:"standalone",background_color:"#0d1a30",theme_color:"#0d1a30",icons:[192,512].map(s=>({src:`belgi-${s}.png`,sizes:`${s}x${s}`,type:"image/png"}))},null,1));W(".nojekyll","");
 if(BASE){W("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${BASE+u}</loc><lastmod>${bugun}</lastmod></url>`).join("\n")}\n</urlset>\n`);W("robots.txt",`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`)}else W("robots.txt","User-agent: *\nAllow: /\n");
 console.log(urls.length+" sahifa yasaldi","to‘g‘ri javoblar o‘rni A–D:",say.join("/"),BASE||"(manzilsiz)");
