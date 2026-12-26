@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saiakbarnuriddinov-cmd.github.io/sakkiz-saltanat/sitemap.xml
