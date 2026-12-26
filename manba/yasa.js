@@ -75,5 +75,7 @@ for(const f of fs.readdirSync(APP))if(f.endsWith(".js"))fs.copyFileSync(APP+"/"+
 fs.mkdirSync(OUT+"/rasm",{recursive:true});for(const f of fs.readdirSync(M+"/rasm"))fs.copyFileSync(M+"/rasm/"+f,OUT+"/rasm/"+f);
 for(const f of["sahifa.css","belgi.svg","belgi-192.png","belgi-512.png","favicon.ico"])fs.copyFileSync(M+"/"+f,OUT+"/"+f);
 W("manifest.webmanifest",JSON.stringify({name:NOM,short_name:"Xorazmiy",lang:"uz",start_url:"./",scope:"./",display:"standalone",background_color:"#0d1a30",theme_color:"#0d1a30",icons:[192,512].map(s=>({src:`belgi-${s}.png`,sizes:`${s}x${s}`,type:"image/png"}))},null,1));W(".nojekyll","");
+// Google Search Console egalik fayli: o'chirilsa, tasdiq bekor bo'ladi
+for(const f of["google40abb51bdc2118ac.html"])W(f,"google-site-verification: "+f);
 if(BASE){W("sitemap.xml",`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`<url><loc>${BASE+u}</loc><lastmod>${bugun}</lastmod></url>`).join("\n")}\n</urlset>\n`);W("robots.txt",`User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`)}else W("robots.txt","User-agent: *\nAllow: /\n");
 console.log(urls.length+" sahifa yasaldi","to‘g‘ri javoblar o‘rni A–D:",say.join("/"),BASE||"(manzilsiz)");
